@@ -1,0 +1,402 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --breakpoint-3xl: 1920px;
+
+    /* Light theme colors */
+    --color-primary: #2563EB;
+    --color-primary-hover: #1D4ED8;
+    --color-primary-light: #DBEAFE;
+
+    --color-secondary: #0F172A;
+    --color-secondary-hover: #1E293B;
+
+    --color-accent: #06B6D4;
+    --color-accent-hover: #0891B2;
+
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+
+    --color-bg: #F8FAFC;
+    --color-bg-secondary: #FFFFFF;
+    --color-bg-tertiary: #F1F5F9;
+
+    --color-text: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-muted: #94A3B8;
+
+    --color-border: #E2E8F0;
+    --color-border-strong: #CBD5E1;
+
+    --color-card: #FFFFFF;
+    --color-card-hover: #F8FAFC;
+}
+
+/* Dark theme colors */
+.dark {
+    --color-primary: #3B82F6;
+    --color-primary-hover: #60A5FA;
+    --color-primary-light: #1E3A5F;
+
+    --color-secondary: #F8FAFC;
+    --color-secondary-hover: #E2E8F0;
+
+    --color-accent: #22D3EE;
+    --color-accent-hover: #67E8F9;
+
+    --color-success: #34D399;
+    --color-warning: #FBBF24;
+    --color-error: #F87171;
+
+    --color-bg: #000000;
+    --color-bg-secondary: #0A0A0A;
+    --color-bg-tertiary: #171717;
+
+    --color-text: #F8FAFC;
+    --color-text-secondary: #CBD5E1;
+    --color-text-muted: #64748B;
+
+    --color-border: #262626;
+    --color-border-strong: #404040;
+
+    --color-card: #0A0A0A;
+    --color-card-hover: #141414;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-body);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+    }
+
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    * {
+        border-color: var(--color-border);
+    }
+
+    ::selection {
+        background-color: var(--color-primary);
+        color: white;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--color-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-border-strong);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-text-muted);
+    }
+}
+
+@layer components {
+    .input-box {
+        @apply w-full flex justify-between gap-3 text-sm rounded-lg px-4 py-3 mb-4 mt-3 border outline-none transition-all duration-200;
+        background-color: var(--color-bg-secondary);
+        border-color: var(--color-border);
+        color: var(--color-text);
+    }
+
+    .input-box:focus-within {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+
+    .input-box input {
+        @apply w-full bg-transparent outline-none;
+        color: var(--color-text);
+    }
+
+    .input-box input::placeholder {
+        color: var(--color-text-muted);
+    }
+
+    .btn-primary {
+        @apply w-full text-sm font-medium text-white rounded-lg py-3 px-4 my-1 cursor-pointer transition-all duration-200;
+        background-color: var(--color-primary);
+        box-shadow: 0 4px 14px -4px var(--color-primary);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px -4px var(--color-primary);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+    .btn-secondary {
+        @apply w-full text-sm font-medium rounded-lg py-3 px-4 my-1 cursor-pointer transition-all duration-200 border;
+        background-color: var(--color-bg-secondary);
+        color: var(--color-text);
+        border-color: var(--color-border);
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--color-bg-tertiary);
+        border-color: var(--color-border-strong);
+    }
+
+    .btn-ghost {
+        @apply text-sm font-medium rounded-lg py-2 px-4 cursor-pointer transition-all duration-200;
+        color: var(--color-text-secondary);
+    }
+
+    .btn-ghost:hover {
+        background-color: var(--color-bg-tertiary);
+        color: var(--color-text);
+    }
+
+    .card {
+        @apply p-6 rounded-2xl border transition-all duration-300;
+        background-color: var(--color-card);
+        border-color: var(--color-border);
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+    }
+
+    .card:hover {
+        background-color: var(--color-card-hover);
+        box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+    }
+
+    .card-elevated {
+        @apply p-6 rounded-2xl border transition-all duration-300;
+        background-color: var(--color-card);
+        border-color: var(--color-border);
+        box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+    }
+
+    .card-elevated:hover {
+        box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.15), 0 10px 20px -10px rgb(0 0 0 / 0.08);
+    }
+
+    .card-btn {
+        @apply flex items-center gap-3 text-sm font-medium px-4 py-2 rounded-lg border cursor-pointer transition-all duration-200;
+        color: var(--color-text-secondary);
+        background-color: var(--color-bg-secondary);
+        border-color: var(--color-border);
+    }
+
+    .card-btn:hover {
+        color: var(--color-primary);
+        background-color: var(--color-primary-light);
+        border-color: var(--color-primary);
+    }
+
+    .card-btn-fill {
+        @apply flex items-center gap-3 text-sm font-medium text-white px-4 py-2 rounded-lg border cursor-pointer transition-all duration-200;
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+
+    .card-btn-fill:hover {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+    }
+
+    .form-card {
+        @apply p-6 rounded-2xl border transition-all duration-300;
+        background-color: var(--color-card);
+        border-color: var(--color-border);
+    }
+
+    .form-input {
+        @apply w-full text-sm outline-none px-4 py-3 rounded-lg mt-2 border transition-all duration-200;
+        background-color: var(--color-bg-secondary);
+        border-color: var(--color-border);
+        color: var(--color-text);
+    }
+
+    .form-input:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+
+    .form-input::placeholder {
+        color: var(--color-text-muted);
+    }
+
+    .add-btn {
+        @apply w-full flex items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap px-4 py-2 rounded-lg cursor-pointer transition-all duration-200 border;
+        color: var(--color-primary);
+        background-color: var(--color-primary-light);
+        border-color: var(--color-primary);
+    }
+
+    .add-btn:hover {
+        background-color: var(--color-primary);
+        color: white;
+    }
+
+    .download-btn {
+        @apply flex items-center gap-2 text-sm px-3 py-2 rounded-lg border cursor-pointer transition-all duration-200;
+        color: var(--color-success);
+        background-color: rgba(16, 185, 129, 0.1);
+        border-color: var(--color-success);
+    }
+
+    .download-btn:hover {
+        background-color: var(--color-success);
+        color: white;
+    }
+
+    .user-card {
+        @apply p-4 rounded-xl border transition-all duration-300;
+        background-color: var(--color-card);
+        border-color: var(--color-border);
+    }
+
+    .user-card:hover {
+        background-color: var(--color-card-hover);
+    }
+
+    /* Status and priority badges - defined as utility classes */
+    .status-badge,
+    .status-pending,
+    .status-in-progress,
+    .status-completed,
+    .priority-low,
+    .priority-medium,
+    .priority-high {
+        @apply text-xs font-medium px-3 py-1 rounded-full;
+    }
+
+    .status-pending {
+        color: var(--color-warning);
+        background-color: rgba(245, 158, 11, 0.1);
+    }
+
+    .status-in-progress {
+        color: var(--color-primary);
+        background-color: var(--color-primary-light);
+    }
+
+    .status-completed {
+        color: var(--color-success);
+        background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .priority-low {
+        color: var(--color-success);
+        background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .priority-medium {
+        color: var(--color-warning);
+        background-color: rgba(245, 158, 11, 0.1);
+    }
+
+    .priority-high {
+        color: var(--color-error);
+        background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Layout utilities */
+    .page-container {
+        @apply min-h-screen;
+        background-color: var(--color-bg);
+    }
+
+    .content-area {
+        @apply p-4 md:p-6 lg:p-8;
+    }
+
+    .section-title {
+        @apply text-xl md:text-2xl font-semibold;
+        color: var(--color-text);
+    }
+
+    .section-subtitle {
+        @apply text-sm md:text-base;
+        color: var(--color-text-secondary);
+    }
+
+    /* Focus visible for accessibility */
+    .focus-visible-ring:focus-visible {
+        outline: none;
+        ring: 2px;
+        ring-color: var(--color-primary);
+        ring-offset: 2px;
+        ring-offset-color: var(--color-bg);
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.4s ease-out;
+    }
+
+    .animate-slide-in {
+        animation: slideIn 0.3s ease-out;
+    }
+
+    .animate-pulse-slow {
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Loading spinner */
+    .spinner {
+        @apply inline-block w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin;
+    }
+}
