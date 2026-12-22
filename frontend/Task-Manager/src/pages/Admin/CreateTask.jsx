@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import DashboardLayout from '../../components/layouts/DashboardLayout';
 import { LuTrash2 } from 'react-icons/lu';
@@ -13,9 +13,11 @@ import toast from 'react-hot-toast';
 import moment from 'moment';
 import Modal from '../../components/Modal';
 import DeleteAlert from '../../components/DeleteAlert';
+import { UserContext } from '../../context/UserContext';
 
 const CreateTask = () => {
 
+    const { user } = useContext(UserContext);
     const location = useLocation();
     const { taskId } = location.state || {};
     const navigate = useNavigate();
@@ -47,7 +49,7 @@ const CreateTask = () => {
             description: '',
             priority: '',
             dueDate: '',
-            assignedTo: [],
+            assignedTo: user && user.role !== 'admin' ? [user._id] : [],
             todoChecklist: [],
             attachments: []
         });
@@ -191,10 +193,15 @@ const CreateTask = () => {
     useEffect(() => {
         if (taskId) {
             getTaskDetailsById(taskId)
+        } else if (user && user.role !== 'admin') {
+            setTaskData((prev) => ({
+                ...prev,
+                assignedTo: prev.assignedTo.length > 0 ? prev.assignedTo : [user._id],
+            }));
         }
 
         return () => { };
-    }, [taskId])
+    }, [taskId, user])
 
     return (
         <DashboardLayout activeMenu="Create Task">
@@ -275,18 +282,20 @@ const CreateTask = () => {
                                     />
                                 </div>
 
-                                <div className='sm:col-span-2 lg:col-span-1'>
-                                    <label className="text-sm font-medium mb-1.5 block" style={{ color: 'var(--color-text-secondary)' }}>
-                                        Assign To
-                                    </label>
+                                {user?.role === 'admin' && (
+                                    <div className='sm:col-span-2 lg:col-span-1'>
+                                        <label className="text-sm font-medium mb-1.5 block" style={{ color: 'var(--color-text-secondary)' }}>
+                                            Assign To
+                                        </label>
 
-                                    <SelectUsers
-                                        selectedUsers={taskData.assignedTo}
-                                        setSelectedUsers={(value) => {
-                                            handleValueChange('assignedTo', value);
-                                        }}
-                                    />
-                                </div>
+                                        <SelectUsers
+                                            selectedUsers={taskData.assignedTo}
+                                            setSelectedUsers={(value) => {
+                                                handleValueChange('assignedTo', value);
+                                            }}
+                                        />
+                                    </div>
+                                )}
                             </div>
 
                             <div>

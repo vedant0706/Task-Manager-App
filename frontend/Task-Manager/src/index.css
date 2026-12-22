@@ -39,6 +39,7 @@
 
 /* Dark theme colors */
 .dark {
+    color-scheme: dark;
     --color-primary: #3B82F6;
     --color-primary-hover: #60A5FA;
     --color-primary-light: #1E3A5F;

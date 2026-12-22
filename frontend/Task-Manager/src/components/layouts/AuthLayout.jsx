@@ -10,12 +10,14 @@ const AuthLayout = ({ children }) => {
         : 'min-h-screen flex';
 
     const leftPanelStyle = {
-        backgroundColor: darkMode ? 'var(--color-bg)' : 'var(--color-bg)',
+        backgroundColor: 'var(--color-bg)',
         padding: '2rem',
     };
 
     const rightPanelStyle = {
-        backgroundColor: darkMode ? 'var(--color-bg-secondary)' : '#F0F4F8',
+        background: darkMode
+            ? 'linear-gradient(135deg, #050505 0%, #0B192C 100%)'
+            : 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 55%, #ECFEFF 100%)',
     };
 
     return (
@@ -39,15 +41,22 @@ const AuthLayout = ({ children }) => {
                 </div>
             </div>
 
-            <div className='hidden lg:flex lg:w-[45%] xl:w-[55%] items-center justify-center p-8 relative overflow-hidden'
+            <div className='hidden lg:flex lg:w-[45%] xl:w-[55%] items-center justify-center p-10 relative overflow-hidden'
                 style={rightPanelStyle}>
-                <div className='absolute inset-0' style={{
-                    background: darkMode
-                        ? 'linear-gradient(135deg, var(--color-primary)/5 0%, var(--color-accent)/5 100%)'
-                        : 'linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-accent)/20 100%)'
-                }} />
-                <div className='absolute inset-0 bg-[url("/bg-pattern.svg")] bg-cover opacity-5' />
-                <img src={UI_IMG} alt="Task Manager Illustration" className="relative w-full max-w-lg h-auto" />
+                <div
+                    className='absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none'
+                    style={{ backgroundColor: darkMode ? 'rgba(59, 130, 246, 0.12)' : 'rgba(37, 99, 235, 0.14)' }}
+                />
+                <div
+                    className='absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-3xl pointer-events-none'
+                    style={{ backgroundColor: darkMode ? 'rgba(34, 211, 238, 0.08)' : 'rgba(6, 182, 212, 0.14)' }}
+                />
+                <img
+                    src={UI_IMG}
+                    alt="Task Manager Illustration"
+                    className="relative w-full max-w-lg h-auto rounded-2xl shadow-2xl border"
+                    style={{ borderColor: darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.8)' }}
+                />
             </div>
         </div>
     )

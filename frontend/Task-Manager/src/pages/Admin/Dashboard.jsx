@@ -7,7 +7,7 @@ import axiosInstance from '../../utils/axiosInstance';
 import { API_PATHS } from '../../utils/apiPaths';
 import moment from 'moment';
 import InfoCard from '../../components/Cards/InfoCard';
-import { addThousandsSeparator } from '../../utils/helper';
+import { addThousandsSeparator, getGreeting } from '../../utils/helper';
 import { LuArrowRight } from 'react-icons/lu';
 import TaskListTable from '../../components/TaskListTable';
 import CustomPieChart from '../../components/Charts/CustomPieChart';
@@ -77,7 +77,7 @@ const Dashboard = () => {
         <DashboardLayout activeMenu="Dashboard">
             <div className='animate-fade-in'>
                 <div className='mb-6 md:mb-8'>
-                    <h2 className='section-title'>Good Morning, {user?.name}!</h2>
+                    <h2 className='section-title'>{getGreeting()}, {user?.name}!</h2>
                     <p className='section-subtitle mt-1'>{moment().format('dddd, MMMM Do, YYYY')}</p>
                 </div>
 
