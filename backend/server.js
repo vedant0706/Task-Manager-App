@@ -31,6 +31,10 @@ connectDB();
 //Middleware
 app.use(express.json());
 
+app.get('/', (req, res) => {
+    res.send('Task Manager API is running');
+});
+
 
 //Routes
 app.use('/api/auth', authRoutes);
