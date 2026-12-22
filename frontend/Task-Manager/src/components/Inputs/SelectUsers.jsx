@@ -4,6 +4,7 @@ import { API_PATHS } from '../../utils/apiPaths';
 import { LuUsers } from 'react-icons/lu';
 import Modal from '../Modal';
 import AvatarGroup from '../AvatarGroup';
+import { getImageUrl } from '../../utils/helper';
 
 const SelectUsers = ({ selectedUsers, setSelectedUsers }) => {
 
@@ -75,7 +76,7 @@ const SelectUsers = ({ selectedUsers, setSelectedUsers }) => {
                         <div key={user._id} className='flex items-center gap-4 p-3 rounded-lg hover:bg-bg-tertiary cursor-pointer transition-colors'
                             onClick={() => toggleUserSelection(user._id)}
                         >
-                            <img src={user.profileImageUrl || null} alt={user.name} className='w-10 h-10 rounded-full object-cover' />
+                            <img src={getImageUrl(user.profileImageUrl)} alt={user.name} className='w-10 h-10 rounded-full object-cover' />
                             <div className='flex-1 min-w-0'>
                                 <p className='font-medium truncate' style={{ color: 'var(--color-text)' }}>
                                     {user.name}

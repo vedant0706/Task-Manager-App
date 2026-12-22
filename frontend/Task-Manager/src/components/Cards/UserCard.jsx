@@ -1,4 +1,5 @@
 import React from 'react'
+import { getImageUrl } from '../../utils/helper'
 
 const UserCard = ({ userInfo }) => {
 
@@ -27,7 +28,7 @@ const UserCard = ({ userInfo }) => {
             <div className='flex items-center justify-between mb-4'>
                 <div className='flex items-center gap-4'>
                     <img
-                        src={userInfo?.profileImageUrl}
+                        src={getImageUrl(userInfo?.profileImageUrl)}
                         alt={`Avatar`}
                         className='w-12 h-12 rounded-full border-2 object-cover'
                         style={{ borderColor: 'var(--color-border)' }}

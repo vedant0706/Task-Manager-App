@@ -3,6 +3,7 @@ import { UserContext } from '../context/UserContext'
 import { useNavigate } from 'react-router-dom';
 import { SIDE_MENU_DATA, SIDE_MENU_USER_DATA } from '../utils/data';
 import { ThemeContext } from '../context/ThemeContext';
+import { getImageUrl } from '../utils/helper';
 
 const SideMenu = ({ activeMenu }) => {
 
@@ -53,7 +54,7 @@ const SideMenu = ({ activeMenu }) => {
             <div className='flex flex-col items-center justify-center mb-7 pt-5 px-4'>
                 <div className='relative'>
                     <img
-                        src={user?.profileImageUrl || ""}
+                        src={getImageUrl(user?.profileImageUrl)}
                         alt="Profile Image"
                         className='w-20 h-20 rounded-full border-4'
                         style={{
